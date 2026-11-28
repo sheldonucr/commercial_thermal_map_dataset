@@ -21,6 +21,17 @@ The data is stored as serialized Python objects and can be read with Python's `p
 
 Because of GitHub file size limits, this repository includes representative samples. Complete datasets are available upon request.
 
+## Dataset Notes and Input Column Reference
+
+**The meaning of every `"input"` column, the thermal-imaging resolution, and the synchronization between performance metrics and thermal frames are documented in [`DATASET_NOTES.md`](DATASET_NOTES.md).** Highlights:
+
+- **The input columns are labeled** for the Intel i7-8650U (170 columns), Intel i5-3337U (80), AMD Ryzen 7 4800U (158), NVIDIA RTX 4060 (53), and Google Coral M.2 TPU (31). All indices are zero-based along the last dimension of `"input"`.
+- Some inputs are a single feature vector per data point, `(N, C)` (i5, i7, TPU); others are a time series, `(N, T, C)` (R7 4800U, RTX 4060).
+- **Thermal imaging:** 50 µm per pixel, cropped to the processor region. Metrics and thermal frames are captured **synchronously at 60 Hz** via a camera synchronization signal; a minor systematic timing offset between the two acquisition paths is possible.
+- For the Intel i7-8650U, the Intel UHD Graphics 620 GPU is **integrated into the processor die**, so no separate GPU-chip image is missing from the dataset.
+
+See [`DATASET_NOTES.md`](DATASET_NOTES.md) for the full per-processor column tables and acquisition details.
+
 ## References
 
 Lu J, Tan S X, "Thermal Map Dataset for Commercial Multi/Many Core CPU/GPU/TPU", Proceedings of the 2024 ACM/IEEE International Symposium on Machine Learning for CAD, vol. 33, pp. 1–7, 2024. DOI: 10.1145/3670474.3685963. The paper can be downloaded here: [Commercial Thermal Map Dataset.pdf](https://github.com/user-attachments/files/17787524/Commerical.Thermal.Map.Dataset.pdf)
@@ -33,7 +44,7 @@ Lu J, Tan S X, "Thermal Map Dataset for Commercial Multi/Many Core CPU/GPU/TPU",
 
 ## Intel i5-3337U & i7-8650U
 
-Files starting with `CPU_i5` and `CPU_i7` contain data for the Intel i5-3337U and i7-8650U CPUs. Each file contains continuous recordings of CPU performance metrics and thermal maps collected under a specific workload. For each data point, the input is a feature vector and the output is a thermal map. To train a time-series model, stack performance-metric vectors from prior time points and use the corresponding thermal map as the prediction target.
+Files starting with `CPU_i5` and `CPU_i7` contain data for the Intel i5-3337U and i7-8650U CPUs. Each file contains continuous recordings of CPU performance metrics and thermal maps collected under a specific workload. For each data point, the input is a feature vector and the output is a thermal map. To train a time-series model, stack performance-metric vectors from prior time points and use the corresponding thermal map as the prediction target. The input column definitions (170 columns for the i7, 80 for the i5) are listed in [`DATASET_NOTES.md`](DATASET_NOTES.md).
 
 **Intel i5-3337U**
 
@@ -87,7 +98,7 @@ Files starting with `CPU_i5` and `CPU_i7` contain data for the Intel i5-3337U an
 
 ## AMD Ryzen 7 4800U
 
-`CPU_R7_4800U.pkl` contains data for the AMD Ryzen 7 4800U CPU. For each data point, the input is already organized as a time series and the output is the corresponding thermal map.
+`CPU_R7_4800U.pkl` contains data for the AMD Ryzen 7 4800U CPU. For each data point, the input is already organized as a time series and the output is the corresponding thermal map. The 158 input column definitions (uProf power/operating metrics and PMU event counts) are listed in [`DATASET_NOTES.md`](DATASET_NOTES.md).
 
 | Parameter | Value |
 |-----------|-------|
@@ -159,7 +170,7 @@ Files starting with `CPU_i5` and `CPU_i7` contain data for the Intel i5-3337U an
 
 ## NVIDIA GeForce RTX 4060
 
-`GPU_RTX_4060.pkl` contains data for the NVIDIA GeForce RTX 4060 GPU. For each data point, the input is organized as a time series and the output is the corresponding thermal map.
+`GPU_RTX_4060.pkl` contains data for the NVIDIA GeForce RTX 4060 GPU. For each data point, the input is organized as a time series and the output is the corresponding thermal map. The 53 input column definitions (`nvidia-smi` query fields and their encodings) are listed in [`DATASET_NOTES.md`](DATASET_NOTES.md).
 
 | Parameter | Value |
 |-----------|-------|
@@ -216,7 +227,7 @@ The Qualcomm SM6225 Snapdragon 680 4G data captures thermal-map and power-densit
 
 ## Google Coral M.2 TPU
 
-`TPU_Google_Edge.pkl` contains data for the Google Coral M.2 TPU. Because the Edge TPU is a fixed-function accelerator, this dataset uses machine-learning workload features rather than real-time performance metrics to predict runtime steady-state temperature. For each data point, the input is a workload feature vector and the output is the steady-state thermal map.
+`TPU_Google_Edge.pkl` contains data for the Google Coral M.2 TPU. Because the Edge TPU is a fixed-function accelerator, this dataset uses machine-learning workload features rather than real-time performance metrics to predict runtime steady-state temperature. For each data point, the input is a workload feature vector and the output is the steady-state thermal map. The 31 workload-feature column definitions are listed in [`DATASET_NOTES.md`](DATASET_NOTES.md).
 
 | Parameter | Value |
 |-----------|-------|
