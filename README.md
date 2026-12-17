@@ -1,5 +1,7 @@
 # Thermal Map Dataset for Commercial CPU/GPU/TPU Multi/Many-Core Processors
 
+[![License: CC BY-NC 4.0](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc/4.0/)
+
 This repository provides thermal-map datasets for training and evaluating machine learning models that predict the spatial temperature distribution of commercial processors from performance metrics, workload features, or time-series runtime signals.
 
 The project page: [https://sheldonucr.github.io/commercial_thermal_map_dataset/](https://sheldonucr.github.io/commercial_thermal_map_dataset/)
@@ -263,3 +265,15 @@ If you use this dataset in your research or project, please cite the following p
       address={New York, NY, USA},
 }
 ```
+
+## License
+
+This dataset (data files, figures and documentation) is licensed under the [Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/). See [`LICENSE`](LICENSE) for the full text.
+
+- **You may** share, copy, redistribute and adapt the data for **non-commercial** purposes, such as academic research and teaching.
+- **You must** give appropriate credit by citing the paper above, provide a link to the license, and indicate if changes were made.
+- **Commercial use is not permitted** under this license. For commercial licensing, contact the authors.
+
+The same terms apply to the complete datasets provided upon request.
+
+Intel, AMD, Ryzen, NVIDIA, GeForce, Google, Coral, Qualcomm and Snapdragon are trademarks of their respective owners. This dataset is not affiliated with or endorsed by any of these companies. The data is provided "as is", without warranty of any kind.
